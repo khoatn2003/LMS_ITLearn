@@ -45,7 +45,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 var bai = await _context.Bai.Include(b => b.Chuong).FirstOrDefaultAsync(b => b.BaiId == muc.BaiId);
                 ViewBag.Bai = bai;
                 ViewBag.MaLopHoc = maLopHoc;
-                _notyf.Error("⚠️ Vui lòng nhập đầy đủ thông tin hợp lệ!");
+                _notyf.Error("Vui lòng nhập đầy đủ thông tin hợp lệ!");
                 return View(muc);
             }
 
@@ -81,7 +81,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 await _context.SaveChangesAsync();
             }
 
-            _notyf.Success("✅ Thêm mục mới thành công!");
+            _notyf.Success("Thêm mục mới thành công!");
             return RedirectToAction("NoiDung", "LopHoc", new { area = "GiangVien", id = maLopHoc });
         }
 
@@ -99,7 +99,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
 
             if (muc == null)
             {
-                _notyf.Error("❌ Không tìm thấy mục cần sửa!");
+                _notyf.Error("Không tìm thấy mục cần sửa!");
                 return RedirectToAction("NoiDung", "LopHoc", new { id = maLopHoc });
             }
 
@@ -118,7 +118,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
 
             if (existingMuc == null)
             {
-                _notyf.Error("❌ Không tìm thấy mục cần sửa!");
+                _notyf.Error("Không tìm thấy mục cần sửa!");
                 return RedirectToAction("NoiDung", "LopHoc", new { id = maLopHoc });
             }
 
@@ -155,7 +155,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             _context.Update(existingMuc);
             await _context.SaveChangesAsync();
 
-            _notyf.Success("✅ Cập nhật mục thành công!");
+            _notyf.Success("Cập nhật mục thành công!");
             return RedirectToAction("NoiDung", "LopHoc", new { id = maLopHoc });
         }
 
@@ -172,7 +172,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
 
             if (muc == null)
             {
-                _notyf.Error("❌ Không tìm thấy mục để xóa!");
+                _notyf.Error("Không tìm thấy mục để xóa!");
                 return RedirectToAction("Index", "LopHoc");
             }
 
@@ -186,11 +186,11 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 _context.Muc.Remove(muc);
                 await _context.SaveChangesAsync();
 
-                _notyf.Success("🗑️ Đã xóa mục thành công!");
+                _notyf.Success("Đã xóa mục thành công!");
             }
             catch
             {
-                _notyf.Error("⚠️ Không thể xóa mục này (có thể đang được liên kết)!");
+                _notyf.Error("Không thể xóa mục này (có thể đang được liên kết)!");
             }
 
             return RedirectToAction("NoiDung", "LopHoc", new { id = lopHocId });

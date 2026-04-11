@@ -18,7 +18,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             _context = context;
         }
 
-        // ⭐ Tự chạy mỗi khi load page
+        // Tự chạy mỗi khi load page
         public override void OnActionExecuting(ActionExecutingContext context)
         {
             base.OnActionExecuting(context);
@@ -31,7 +31,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 {
                     int id = int.Parse(teacherId);
 
-                    // 🔔 Lấy tổng số thông báo chưa đọc
+                    // Lấy tổng số thông báo chưa đọc
                     ViewBag.Unread = _context.Notifications
                         .Count(n => n.UserId == id && !n.IsRead);
                 }

@@ -40,7 +40,6 @@ namespace WebBaiGiang_CKC.Controllers
             ViewBag.CurrentLopHocId = lopHocId;         // xác định lớp học đang mở
 
 
-
             var lopHoc = _context.LopHocs
                 .Include(m => m.Chuongs)
                 .ThenInclude(c => c.Bais)

@@ -56,7 +56,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             }
 
             // ======================
-            // 📌 1. Upload file
+            // 1. Upload file
             // ======================
             if (FileUpload != null && FileUpload.Length > 0)
             {
@@ -76,7 +76,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             }
 
             // ======================
-            // 📌 2. Xử lý nhắc chấm bài (Noti1)
+            //  2. Xử lý nhắc chấm bài (Noti1)
             // ======================
 
 
@@ -89,7 +89,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             _context.BaiTaps.Add(baiTap);
             await _context.SaveChangesAsync();
 
-            _notyf.Success("✅ Đã thêm bài tập mới thành công!");
+            _notyf.Success("Đã thêm bài tập mới thành công!");
             return RedirectToAction("NoiDung", "LopHoc", new { area = "GiangVien", id = maLopHoc });
 
         }
@@ -109,7 +109,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
 
             if (baiTap == null)
             {
-                _notyf.Error("❌ Không tìm thấy bài tập cần sửa.");
+                _notyf.Error("Không tìm thấy bài tập cần sửa.");
                 return RedirectToAction("NoiDung", "LopHoc", new { area = "GiangVien", id = maLopHoc });
             }
 
@@ -203,7 +203,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
             _context.Update(existing);
             await _context.SaveChangesAsync();
 
-            _notyf.Success("✅ Đã cập nhật bài tập thành công!");
+            _notyf.Success(" Đã cập nhật bài tập thành công!");
             return RedirectToAction("NoiDung", "LopHoc", new { area = "GiangVien", id = maLopHoc });
         }
 
@@ -225,7 +225,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 return RedirectToAction("Index", "LopHoc");
             }
 
-            // ✅ Lấy mã lớp học từ bài tập nếu không có trong URL
+            //  Lấy mã lớp học từ bài tập nếu không có trong URL
             int lopHocId = maLopHoc ?? baiTap.Bai.Chuong.MaLopHoc;
 
             try
@@ -239,7 +239,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 _notyf.Error("Không thể xóa bài tập (có thể đang được liên kết)!");
             }
 
-            // ✅ Quay về đúng lớp học
+            //  Quay về đúng lớp học
             return RedirectToAction("NoiDung", "LopHoc", new { area = "GiangVien", id = lopHocId });
         }
 
@@ -260,7 +260,7 @@ namespace WebBaiGiang_CKC.Areas.GiangVien.Controllers
                 return RedirectToAction("Index", "LopHoc", new { area = "GiangVien" });
             }
 
-            // ⭐ CHỈ LẤY BÀI NỘP MỚI NHẤT CỦA MỖI HỌC VIÊN
+            //  CHỈ LẤY BÀI NỘP MỚI NHẤT CỦA MỖI HỌC VIÊN
             // Lấy tất cả bài đã nộp của bài tập
             var tatCaNop = await _context.BaiTapNops
                 .Include(n => n.HocVien)

@@ -133,10 +133,12 @@
             align-items: center;
             gap: .75rem;
             white-space: nowrap;
+            flex-wrap: wrap;
         }
 
         .filter-select {
             min-width: 150px;
+            flex: 1 1 150px; 
         }
 
         .badge.bg-primary {
@@ -154,10 +156,7 @@
         #bai-datatable_wrapper .dataTables_length .filter-bar {
             margin-left: 2rem; /* tăng/giảm tuỳ mắt: 0.75rem, 1.5rem đều được */
         }
-        /* Bo tròn nút phân trang */
-        .dataTables_wrapper .pagination .page-link {
-            border-radius: 999px !important;
-        }
+    
     </style>
 
     <script>
@@ -171,6 +170,11 @@
                         + '<"col-md-6"l>'
                         + '<"col-md-6 text-md-end"f>'
                     + '>'
+                    // Hàng 2: thanh lọc (đặt vào .dt-filterbar, canh trái trùng cột length)
+                    + '<"row align-items-center mb-2"'
+                    + '<"col-md-6 dt-filterbar">'
+                    + '>'
+                     // Bảng + hàng 3: info + paginate
                     + 'rt'
                     + '<"row align-items-center mt-2"'
                         + '<"col-md-6"i>'
@@ -200,6 +204,7 @@
                 order: [[1, 'asc']],
                 drawCallback: function () {
                     $(".dataTables_paginate > .pagination").addClass("pagination-rounded");
+                    $("#bai-datatable_length label").addClass("form-label");
                 }
             });
 
@@ -224,7 +229,8 @@
 
             /** CLONE FILTER UI */
             const $group = $('#baiFiltersTemplate .filter-bar').clone();
-            $('#bai-datatable_wrapper .dataTables_length').append($group);
+            //$('#bai-datatable_wrapper .dataTables_length').append($group);
+            $('#bai-datatable_wrapper .dt-filterbar').empty().append($group);
 
             // Mapping ID
             const $lop = $group.find('#lopFilterBaiTemplate').attr('id', 'lopFilterBai');

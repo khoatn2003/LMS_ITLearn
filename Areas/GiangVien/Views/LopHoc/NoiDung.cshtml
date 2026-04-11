@@ -814,9 +814,6 @@
     color: #333;
 }
 
-
-
-
 </style>
 
 @section Scripts {
@@ -831,7 +828,7 @@
                     TenChuong: $('#TenChuong').val()
                 };
                 //if (!data.TenChuong.trim()) {
-                    //notyf.warning('⚠️ Vui lòng nhập tên chương!');
+                    //notyf.warning('Vui lòng nhập tên chương!');
                    // return;
                // }
 
@@ -909,9 +906,9 @@
                     MoTa: $('#Bai_MoTa').val()
                 };
 
-                //if (!data.TenBai.trim()) return notyf.warning('⚠️ Vui lòng nhập tên bài!');
-                //if (data.SoBai <= 0) return notyf.warning('⚠️ Số bài phải lớn hơn 0!');
-                //if (!data.MoTa.trim()) return notyf.warning('⚠️ Vui lòng nhập mô tả!');
+                //if (!data.TenBai.trim()) return notyf.warning('Vui lòng nhập tên bài!');
+                //if (data.SoBai <= 0) return notyf.warning('Số bài phải lớn hơn 0!');
+                //if (!data.MoTa.trim()) return notyf.warning('Vui lòng nhập mô tả!');
 
                 $.post('/GiangVien/Bai/ThemAjax', data, function (res) {
                     if (res.success) {
@@ -951,14 +948,14 @@
                 };
 
                 if (!data.TenBai.trim() || !data.MoTa.trim()) {
-                    notyf.warning('⚠️ Vui lòng nhập đủ thông tin.');
+                    notyf.warning('Vui lòng nhập đủ thông tin.');
                     return;
                 }
 
                 $.post('/GiangVien/Bai/SuaAjax', data, function (res) {
                     if (res.success) {
                         $('#modalSuaBai').modal('hide');
-                        notyf.success('✏️ Cập nhật bài thành công!');
+                        notyf.success('Cập nhật bài thành công!');
                         setTimeout(() => location.reload(), 1000);
                     } else {
                         notyf.error(res.message || 'Không thể cập nhật bài.');

@@ -259,7 +259,7 @@ namespace WebBaiGiang_CKC.Controllers
         }
 
 
-        // ✅ Xử lý POST khi nộp bài
+        // Xử lý POST khi nộp bài
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> NopBai(int baiTapId, List<IFormFile> files)
@@ -332,7 +332,7 @@ namespace WebBaiGiang_CKC.Controllers
             if (!Directory.Exists(uploadDir))
                 Directory.CreateDirectory(uploadDir);
 
-            int lastNopBaiId = 0; // ⭐ biến lưu ID bài nộp mới nhất
+            int lastNopBaiId = 0; //  biến lưu ID bài nộp mới nhất
 
             foreach (var file in files)
             {
@@ -360,9 +360,9 @@ namespace WebBaiGiang_CKC.Controllers
                     };  
                     _context.BaiTapNops.Add(baiTapNop);
                 
-                    // ⭐ SAU SAVECHANGE() mới lấy được ID
+                    // SAU SAVECHANGE() mới lấy được ID
                     await _context.SaveChangesAsync();
-                    lastNopBaiId = baiTapNop.MaBaiTapNop; // ⭐ LƯU ID bài nộp
+                    lastNopBaiId = baiTapNop.MaBaiTapNop; //  LƯU ID bài nộp
                 }
             }
 
@@ -390,7 +390,7 @@ namespace WebBaiGiang_CKC.Controllers
 
                 if (teacherAccountId == null || teacherAccountId == 0)
                 {
-                    Console.WriteLine("❌ Lỗi: MaTaiKhoan của giảng viên NULL hoặc 0 — giảng viên chưa có tài khoản?");
+                    Console.WriteLine(" Lỗi: MaTaiKhoan của giảng viên NULL hoặc 0 — giảng viên chưa có tài khoản?");
                 }
                 else
                 {

@@ -19,23 +19,23 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="mb-3">
-                <label asp-for="TenKhoaHoc" class="form-label"></label>
+                <label asp-for="TenKhoaHoc" class="form-label">Tên khóa học</label>
                 <input asp-for="TenKhoaHoc" class="form-control" />
                 <span asp-validation-for="TenKhoaHoc" class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <label asp-for="MoTa" class="form-label"></label>
+                <label asp-for="MoTa" class="form-label">Mô tả</label>
                 <textarea asp-for="MoTa" class="form-control"></textarea>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="ThoiGianBatDau" class="form-label"></label>
+                    <label asp-for="ThoiGianBatDau" class="form-label">Thời gian bắt đầu</label>
                     <input asp-for="ThoiGianBatDau" class="form-control" type="date" />
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label asp-for="ThoiGianKetThuc" class="form-label"></label>
+                    <label asp-for="ThoiGianKetThuc" class="form-label">Thời gian kết thúc</label>
                     <input asp-for="ThoiGianKetThuc" class="form-control" type="date" />
                 </div>
             </div>
